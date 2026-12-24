@@ -8,62 +8,117 @@ using namespace std;
 
 int main(int argc, char* argv[])
 {
+	srand((unsigned int)time(nullptr));
+
 	int Map[MAX_Y_SIZE][MAX_X_SIZE] =
 	{
 		{1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-		{1, 0, 0, 1, 0, 0, 0, 0, 0, 1},
-		{1, 0, 0, 0, 0, 0, 0, 0, 1, 1},
-		{1, 1, 0, 0, 1, 0, 0, 0, 1, 1},
+		{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
 		{1, 0, 0, 0, 1, 0, 0, 0, 0, 1},
-		{1, 1, 0, 0, 1, 1, 1, 0, 0, 1},
 		{1, 0, 0, 0, 1, 0, 0, 0, 0, 1},
-		{1, 0, 0, 0, 0, 0, 1, 1, 1, 1},
-		{1, 0, 1, 0, 0, 0, 0, 0, 0, 1},
-		{1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
+		{1, 0, 0, 0, 1, 0, 0, 0, 0, 1},
+		{1, 0, 0, 0, 1, 0, 0, 0, 0, 1},
+		{1, 0, 0, 0, 1, 0, 0, 0, 0, 1},
+		{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+		{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+		{1, 1, 1, 1, 1, 1, 1, 1, 1, 1}
 	};
 
+	//M
 	char MapData[10] = { ' ', '#', };
 
 	bool bRunning = true;
 
 	int PlayerX = 1;
 	int PlayerY = 1;
+	char PlayerShape = 'P';
+
+	int MonsterX = 8;
+	int MonsterY = 8;
+	char MonsterShape = 'M';
 
 	while (bRunning)
 	{
 		//Input
-		int Key;
-		Key = _getch(); // 키 입력 대기
-		
-		if ((Key == 'w' || Key == 'W') && (Map[PlayerY - 1][PlayerX] != 1))
+		int Key = 0;
+		int NextPlayerX = PlayerX;
+		int NextPlayerY = PlayerY;
+		int NextMonsterX = MonsterX;
+		int NextMonsterY = MonsterY;
+
+		if (_kbhit())
 		{
-			PlayerY -= 1;
-		}
-		else if ((Key == 's' || Key == 'S') && (Map[PlayerY + 1][PlayerX] != 1))
-		{
-			PlayerY += 1;
-		}
-		else if ((Key == 'a' || Key == 'A') && (Map[PlayerY][PlayerX - 1] != 1))
-		{
-			PlayerX -= 1;
-		}
-		else if ((Key == 'd' || Key == 'D') && (Map[PlayerY][PlayerX + 1] != 1))
-		{
-			PlayerX += 1;
+			Key = _getch();
+			//Tick
+			Key = tolower(Key);
 		}
 
-		//Tick
+		if (Key == 'w')
+		{
+			NextPlayerY--;
+		}
+		if (Key == 's')
+		{
+			NextPlayerY++;
+		}
+		if (Key == 'a')
+		{
+			NextPlayerX--;
+		}
+		if (Key == 'd')
+		{
+			NextPlayerX++;
+		}
+		if (Key == 27) //esc
+		{
+			bRunning = false;
+		}
+
+		//몬스터 이동
+		int MonsterRandomVec = rand() % 5;
+		if (MonsterRandomVec == 1)
+		{
+			NextMonsterY -= 1;
+		}
+		if (MonsterRandomVec == 2)
+		{
+			NextMonsterY += 1;
+		}
+		if (MonsterRandomVec == 3)
+		{
+			NextMonsterX -= 1;
+		}
+		if (MonsterRandomVec == 4)
+		{
+			NextMonsterX += 1;
+		}
+
+		//Predict
+		if (0 == Map[NextPlayerY][NextPlayerX])
+		{
+			PlayerX = NextPlayerX;
+			PlayerY = NextPlayerY;
+		}
+		if (0 == Map[NextMonsterY][NextMonsterX])
+		{
+			MonsterX = NextMonsterX;
+			MonsterY = NextMonsterY;
+		}
 
 
 		//Render
-		system("cls"); //화면 지우기. 실제로는 쓰지마
-		for (int Y = 0; Y < MAX_Y_SIZE; Y++)
+		system("cls");
+		for (int Y = 0; Y < MAX_Y_SIZE; ++Y)
 		{
-			for (int X = 0; X < MAX_X_SIZE; X++)
+			for (int X = 0; X < MAX_X_SIZE; ++X)
 			{
 				if (PlayerX == X && PlayerY == Y)
 				{
-					cout << "P" << " ";
+					cout << PlayerShape << " ";
+				}
+				else if (MonsterX == X && MonsterY == Y)
+				{
+					cout << MonsterShape << " ";
 				}
 				else
 				{
@@ -73,6 +128,7 @@ int main(int argc, char* argv[])
 			cout << endl;
 		}
 	}
+
 
 	return 0;
 }
