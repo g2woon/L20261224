@@ -1,30 +1,90 @@
 #include <iostream>
+#include <conio.h> //콘솔 입출력
 
 using namespace std;
 
+#define MAX_Y_SIZE		10
+#define MAX_X_SIZE		10
+
 int main(int argc, char* argv[])
 {
-	int Map[10] = { 0,1,2,3,4,5, };
+	int Map[MAX_Y_SIZE][MAX_X_SIZE] =
+	{
+		{1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
+		{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+		{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+		{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+		{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+		{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+		{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+		{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+		{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+		{1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
+	};
 
-	cout << Map << endl; // 결과 메모리주소
-	cout << &Map[0] << endl; // 결과 메모리주소
-	cout << *(Map + 1) << endl; // 결과 1
+	char MapData[10] = { ' ', '#', };
 
-	cout << "" << endl;
+	bool bRunning = true;
 
-	int* DataPointer = Map;
+	int PlayerX = 1;
+	int PlayerY = 1;
 
-	cout << DataPointer[2] << endl; // 결과 2
-	cout << *DataPointer << endl; // 결과 0
-	cout << *(DataPointer + 1) << endl; // 결과 1
-	
-	cout << "" << endl;
+	while (bRunning)
+	{
+		//Input
+		int Key;
+		Key = _getch(); // 키 입력 대기
+		
+		if (Key == 'w')
+		{
+			if (Map[PlayerY - 1][PlayerX] != 1)
+			{
+				PlayerY -= 1;
+			}
+		}
+		else if (Key == 's')
+		{
+			if (Map[PlayerY + 1][PlayerX] != 1)
+			{
+				PlayerY += 1;
+			}
+		}
+		else if (Key == 'a')
+		{
+			if (Map[PlayerY][PlayerX - 1] != 1)
+			{
+				PlayerX -= 1;
+			}
+		}
+		else if (Key == 'd')
+		{
+			if (Map[PlayerY][PlayerX + 1] != 1)
+			{
+				PlayerX += 1;
+			}
+		}
 
-	cout << *(DataPointer++) << endl; // 결과 0, DataPointer가 증가되기 전의 값이 출력되고, 이후 DataPointer는 Map[1]을 가리키게 됨
-	cout << *(DataPointer) << endl; // 결과 1
-	cout << *(++DataPointer) << endl; // 결과 2, DataPointer가 증가된 후의 값이 출력됨. DataPointer는 Map[2]를 가리키게 됨
-	cout << *(DataPointer) << endl; // 결과 2
-	cout << DataPointer << endl; // 결과 메모리주소
+		//Tick
+
+
+		//Render
+		system("cls"); //화면 지우기. 실제로는 쓰지마
+		for (int Y = 0; Y < MAX_Y_SIZE; Y++)
+		{
+			for (int X = 0; X < MAX_X_SIZE; X++)
+			{
+				if (PlayerX == X && PlayerY == Y)
+				{
+					cout << "P" << " ";
+				}
+				else
+				{
+					cout << MapData[Map[Y][X]] << " ";
+				}
+			}
+			cout << endl;
+		}
+	}
 
 	return 0;
 }
