@@ -11,14 +11,14 @@ int main(int argc, char* argv[])
 	int Map[MAX_Y_SIZE][MAX_X_SIZE] =
 	{
 		{1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-		{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
-		{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
-		{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
-		{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
-		{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
-		{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
-		{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
-		{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+		{1, 0, 0, 1, 0, 0, 0, 0, 0, 1},
+		{1, 0, 0, 0, 0, 0, 0, 0, 1, 1},
+		{1, 1, 0, 0, 1, 0, 0, 0, 1, 1},
+		{1, 0, 0, 0, 1, 0, 0, 0, 0, 1},
+		{1, 1, 0, 0, 1, 1, 1, 0, 0, 1},
+		{1, 0, 0, 0, 1, 0, 0, 0, 0, 1},
+		{1, 0, 0, 0, 0, 0, 1, 1, 1, 1},
+		{1, 0, 1, 0, 0, 0, 0, 0, 0, 1},
 		{1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
 	};
 
@@ -35,33 +35,21 @@ int main(int argc, char* argv[])
 		int Key;
 		Key = _getch(); // 키 입력 대기
 		
-		if (Key == 'w')
+		if ((Key == 'w' || Key == 'W') && (Map[PlayerY - 1][PlayerX] != 1))
 		{
-			if (Map[PlayerY - 1][PlayerX] != 1)
-			{
-				PlayerY -= 1;
-			}
+			PlayerY -= 1;
 		}
-		else if (Key == 's')
+		else if ((Key == 's' || Key == 'S') && (Map[PlayerY + 1][PlayerX] != 1))
 		{
-			if (Map[PlayerY + 1][PlayerX] != 1)
-			{
-				PlayerY += 1;
-			}
+			PlayerY += 1;
 		}
-		else if (Key == 'a')
+		else if ((Key == 'a' || Key == 'A') && (Map[PlayerY][PlayerX - 1] != 1))
 		{
-			if (Map[PlayerY][PlayerX - 1] != 1)
-			{
-				PlayerX -= 1;
-			}
+			PlayerX -= 1;
 		}
-		else if (Key == 'd')
+		else if ((Key == 'd' || Key == 'D') && (Map[PlayerY][PlayerX + 1] != 1))
 		{
-			if (Map[PlayerY][PlayerX + 1] != 1)
-			{
-				PlayerX += 1;
-			}
+			PlayerX += 1;
 		}
 
 		//Tick
