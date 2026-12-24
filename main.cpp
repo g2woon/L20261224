@@ -221,22 +221,19 @@ bool Battle()
 	system("cls");
 	while (PlayerInfo.HP > 0 && MonsterInfo.HP > 0)
 	{
-		int input = 0;
+		char input;
 		cout << "공격: 1, 방어: 2" << endl;
-		cin >> input;
+		input = _getch();
 
-		if (input == 1)
+		if (input == '1')
 		{
 			PlayerInfo.HP -= MonsterInfo.Attack;
 			MonsterInfo.HP -= PlayerInfo.Attack;
 		}
-		else if (input == 2)
+		else if (input == '2')
 		{
-			PlayerInfo.HP -= MonsterInfo.Attack;
-			PlayerInfo.HP += PlayerInfo.Defence;
-
-			MonsterInfo.HP -= PlayerInfo.Attack;
-			MonsterInfo.HP += MonsterInfo.Defence;
+			PlayerInfo.HP -= (MonsterInfo.Attack - PlayerInfo.Defence);
+			MonsterInfo.HP -= (PlayerInfo.Attack - MonsterInfo.Defence);
 		}
 		else
 		{
